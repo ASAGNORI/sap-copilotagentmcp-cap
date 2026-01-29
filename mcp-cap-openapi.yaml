@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: MCP CAP API
+  description: API used by Copilot Studio to call SAP CAP MCP tools
+  version: "1.0.0"
+
+servers:
+  - url: https://lab2-mcp-cap.cfapps.us10-001.hana.ondemand.com
+
+paths:
+  /mcp/call:
+    post:
+      summary: Call an MCP tool hosted in SAP CAP
+      operationId: callMcpTool
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - tool
+                - input
+              properties:
+                tool:
+                  type: string
+                  description: Name of the MCP tool to execute
+                  example: sap_s4_get_business_partner
+                input:
+                  type: object
+                  description: Input payload for the tool
+                  example:
+                    bpId: "1000000"
+      responses:
+        "200":
+          description: Tool execution result
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  content:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          example: text
+                        text:
+                          type: string
+                          example: Business Partner 1000000 found
+        "400":
+          description: Invalid request
+        "500":
+          description: Internal server error

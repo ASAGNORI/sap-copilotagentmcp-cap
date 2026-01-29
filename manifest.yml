@@ -1,0 +1,8 @@
+applications:
+  - name: lab2-mcp-cap
+    memory: 256M
+    buildpacks:
+      - nodejs_buildpack
+    env:
+      SAP_API_KEY: ""
+      SAP_BASE: "https://sandbox.api.sap.com"
